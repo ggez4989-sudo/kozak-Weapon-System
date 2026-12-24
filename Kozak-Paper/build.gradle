@@ -16,3 +16,18 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
 }
+
+
+// Embed the complete Kozak resource-pack ZIP inside the plugin JAR.
+def kozakPackZip = tasks.register('packageKozakResourcePack', Zip) {
+    from(rootProject.file('Kozak-ResourcePack'))
+    archiveFileName = 'kozak-resource-pack.zip'
+    destinationDirectory = layout.buildDirectory.dir('generated/kozak')
+}
+
+tasks.named('jar') {
+    dependsOn kozakPackZip
+    from(kozakPackZip.flatMap { it.archiveFile }) {
+        into 'kozak'
+    }
+}
