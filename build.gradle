@@ -1,0 +1,4 @@
+allprojects {
+    group = 'pl.kozak'
+    version = '1.0.0'
+}
