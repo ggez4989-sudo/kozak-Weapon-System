@@ -1,9 +1,10 @@
-name: Build Kozak JARs
+name: Build Kozak JARs and resource pack
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,10 +17,25 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build plugin and mod
         run: gradle :Kozak-Paper:build :Kozak-Fabric:build
-      - name: Upload JARs
+      - name: Package resource pack
+        run: |
+          cd Kozak-ResourcePack
+          zip -r ../kozak-resource-pack.zip .
+      - name: Upload build files
         uses: actions/upload-artifact@v4
         with:
-          name: kozak-jars
+          name: kozak-build
           path: |
             Kozak-Paper/build/libs/*.jar
             Kozak-Fabric/build/libs/*.jar
+            kozak-resource-pack.zip
+      - name: Publish resource pack
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Kozak Resource Pack
+          files: kozak-resource-pack.zip
+          overwrite_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
