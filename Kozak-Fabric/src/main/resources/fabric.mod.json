@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "kozak",
+  "version": "${version}",
+  "name": "Kozak Weapon System",
+  "description": "Futurystyczny, fikcyjny system przedmiotów i katalog receptur.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["pl.kozak.fabric.KozakMod"],
+    "client": ["pl.kozak.fabric.KozakClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
