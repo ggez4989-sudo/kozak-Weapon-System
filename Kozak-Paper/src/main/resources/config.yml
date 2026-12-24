@@ -1,0 +1,5 @@
+# Public download URL for the Kozak resource pack.
+resource-pack-url: "https://github.com/ggez4989-sudo/kozak-Weapon-System/releases/download/v1.0.0/kozak-resource-pack.zip"
+
+# If true, players must accept the pack to remain on the server.
+resource-pack-required: true
