@@ -16,3 +16,11 @@ processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
+
+
+// Package Kozak assets directly into the Fabric mod JAR under assets/kozak.
+processResources {
+    from(rootProject.file('Kozak-ResourcePack/assets')) {
+        into 'assets'
+    }
+}
