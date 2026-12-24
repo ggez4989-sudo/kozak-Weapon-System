@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -24,9 +25,25 @@ public final class KozakPlugin extends JavaPlugin implements Listener {
     private static final String TITLE = "§5§lKOZAK // ARMORY";
 
     @Override public void onEnable() {
+        saveDefaultConfig();
         itemKey = new NamespacedKey(this, "kozak_item");
         Bukkit.getPluginManager().registerEvents(this, this);
         getLogger().info("Kozak Armory enabled.");
+        if (getConfig().getString("resource-pack-url", "").isBlank()) {
+            getLogger().warning("Resource pack URL is empty. Set it in plugins/Kozak/config.yml");
+        }
+    }
+
+    @EventHandler public void onJoin(PlayerJoinEvent event) {
+        String url = getConfig().getString("resource-pack-url", "").trim();
+        if (url.isEmpty()) return;
+        boolean required = getConfig().getBoolean("resource-pack-required", true);
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            Player player = event.getPlayer();
+            if (!player.isOnline()) return;
+            player.setResourcePack(url, null, required,
+                    Component.text("Kozak — pobierz paczkę zasobów, aby zobaczyć tekstury i interfejs.", NamedTextColor.LIGHT_PURPLE));
+        }, 20L);
     }
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
