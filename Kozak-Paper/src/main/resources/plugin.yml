@@ -1,14 +1,16 @@
 name: Kozak
-version: 1.0.0
+version: 1.1.0
 main: pl.kozak.paper.KozakPlugin
 api-version: '1.21'
 author: KozakTeam
-description: Futuristic fictional armory and crafting catalogue.
+description: Futuristic fictional armory, crafting recipes and item commands.
 commands:
   bronie:
-    description: Opens the Kozak armory.
-    usage: /bronie [crafting]
+    description: Opens the Kozak armory or gives Kozak items.
+    usage: /bronie [crafting|give <energy_pulse|cryo_orb> [ammo <1-64>]]
     permission: kozak.use
 permissions:
   kozak.use:
     default: true
+  kozak.give:
+    default: op
