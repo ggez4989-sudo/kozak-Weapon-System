@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" P ", "IRI", "   "],
+  "key": {
+    "P": {"item": "minecraft:packed_ice"},
+    "I": {"item": "minecraft:prismarine_crystals"},
+    "R": {"item": "minecraft:redstone"}
+  },
+  "result": {"id": "kozak:cryo_orb", "count": 1}
+}
