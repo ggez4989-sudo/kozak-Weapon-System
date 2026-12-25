@@ -54,7 +54,7 @@ public final class KozakPlugin extends JavaPlugin implements Listener {
         Bukkit.addRecipe(pulse);
 
         ShapedRecipe cryo = new ShapedRecipe(cryoRecipe, makeWeapon("cryo"));
-        cryo.shape(" P ", "IRI", " R ");
+        cryo.shape(" P ", "IRI", "   ");
         cryo.setIngredient('P', Material.PACKED_ICE);
         cryo.setIngredient('I', Material.PRISMARINE_CRYSTALS);
         cryo.setIngredient('R', Material.REDSTONE);
